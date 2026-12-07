@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CORE829 Design — Siti web, brand e prodotti digitali</title>
+<meta name="claude:search" content="Sito vetrina di uno studio di web design: hero con dispositivi in prospettiva, progetti concept, elenco servizi, percorso del metodo animato allo scroll, FAQ a fisarmonica e call to action. Stile chiaro con accento arancione e sezioni scure, testi in italiano e inglese. Simile a un portfolio di agenzia creativa.">
+<meta name="robots" content="index,follow">
+<meta name="description" content="CORE829 progetta e sviluppa siti web, brand identity ed esperienze digitali. Dall'idea al lancio, in un unico studio.">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ BRAND TOKENS — cambia qui per ri-brandizzare tutto ============ */
+:root{
+  --accent:#FF5A1F;          /* colore accento CORE829 (sostituibile) */
+  --accent-ink:#0B0B0C;      /* testo sopra accento */
+  --ink:#0B0B0C;
+  --paper:#F4F2EE;
+  --paper-2:#ECE9E3;
+  --line:rgba(11,11,12,.12);
+  --muted:#5C5C60;
+  --dark:#0B0B0C;
+  --dark-2:#141416;
+  --radius:28px;
+  --display:'Bricolage Grotesque','Inter',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.035em;line-height:.98;font-weight:800}
+h2{font-size:clamp(38px,6vw,76px)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:56ch}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .35s var(--ease),background .25s,color .25s;white-space:nowrap}
+.btn svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translate(3px,-3px)}
+.btn-accent{background:var(--accent);color:var(--accent-ink)}
+.btn-accent:hover{transform:translateY(-2px)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid currentColor}
+.btn-ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* nav */
+.nav{position:fixed;top:16px;left:0;right:0;z-index:50;display:flex;justify-content:center;pointer-events:none}
+.nav-in{pointer-events:auto;display:flex;align-items:center;gap:6px;padding:8px 8px 8px 20px;background:rgba(244,242,238,.78);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.logo{display:inline-flex;align-items:center;gap:9px;font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.03em;margin-right:18px}
+.logo i{width:22px;height:22px;border-radius:50%;background:var(--ink);position:relative;display:inline-block}
+.logo i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--accent)}
+.logo b{color:var(--accent);font-weight:800}
+.nav a.l{padding:10px 14px;font-size:14px;font-weight:500;border-radius:999px;color:var(--muted);transition:color .2s,background .2s}
+.nav a.l:hover{color:var(--ink);background:rgba(11,11,12,.06)}
+.lang{padding:8px 12px;font-size:12px;font-weight:700;letter-spacing:.06em;border-radius:999px;border:1px solid var(--line);margin:0 6px}
+.nav .btn{padding:11px 20px;font-size:14px}
+
+/* hero */
+.hero{padding:150px 0 90px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(52px,8.6vw,128px);margin:22px 0 26px}
+.hero h1 .swap{display:inline-block;position:relative;color:var(--accent);min-width:1ch}
+.hero h1 .swap span{display:inline-block;transition:transform .6s var(--ease),opacity .6s}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;font-size:14px;color:var(--muted)}
+.hero-meta b{display:block;color:var(--ink);font-family:var(--display);font-size:18px;letter-spacing:-.02em}
+
+/* device stage */
+.stage{position:relative;aspect-ratio:1/1.02;perspective:1400px}
+.dev{position:absolute;border-radius:18px;background:#fff;box-shadow:0 40px 80px -30px rgba(0,0,0,.35),0 0 0 1px var(--line);overflow:hidden;transition:transform .5s var(--ease)}
+.dev .bar{height:26px;background:#E9E6E0;display:flex;align-items:center;gap:5px;padding:0 10px}
+.dev .bar i{width:8px;height:8px;border-radius:50%;background:#C9C5BC}
+.dev-a{left:0;top:8%;width:82%;transform:rotateY(14deg) rotateX(3deg) rotateZ(-2deg);z-index:2}
+.dev-b{right:0;top:0;width:42%;transform:rotateY(-10deg) rotateZ(4deg);z-index:3;border-radius:26px}
+.dev-c{left:8%;bottom:0;width:58%;transform:rotateY(10deg) rotateZ(2deg);z-index:4;background:var(--dark)}
+.stage:hover .dev-a{transform:rotateY(8deg) rotateX(1deg) rotateZ(-1deg) translateY(-6px)}
+.stage:hover .dev-b{transform:rotateY(-6deg) rotateZ(2deg) translateY(-12px)}
+.stage:hover .dev-c{transform:rotateY(6deg) rotateZ(1deg) translateY(-8px)}
+/* fake UI blocks */
+.ui{padding:14px;display:grid;gap:10px}
+.ui .h{height:34px;border-radius:8px;background:linear-gradient(90deg,var(--ink) 0 38%,transparent 38%);}
+.ui .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ui .row div{aspect-ratio:1.3;border-radius:10px;background:var(--paper-2)}
+.ui .row div:nth-child(1){background:linear-gradient(135deg,var(--accent),#ffb28f)}
+.ui .row div:nth-child(2){background:linear-gradient(135deg,#1b1b1f,#3a3a42)}
+.ui .t{height:10px;border-radius:5px;background:var(--paper-2);width:70%}
+.ui .t.s{width:48%}
+.phone{padding:14px 10px;display:grid;gap:8px;background:linear-gradient(180deg,#fff,#f3efe9)}
+.phone .pill{height:90px;border-radius:14px;background:linear-gradient(160deg,var(--accent),#ff9a6e)}
+.phone .t{height:8px;border-radius:4px;background:#ddd9d0}
+.dark-ui{padding:18px;color:#fff;font-family:var(--display)}
+.dark-ui small{display:block;font:500 11px var(--body);color:#9a9aa2;letter-spacing:.08em;text-transform:uppercase}
+.dark-ui strong{display:block;font-size:30px;letter-spacing:-.04em;margin:6px 0 12px}
+.spark{height:54px;display:flex;align-items:flex-end;gap:5px}
+.spark i{flex:1;background:linear-gradient(var(--accent),rgba(255,90,31,.25));border-radius:4px 4px 0 0}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--paper)}
+.track{display:flex;gap:48px;width:max-content;animation:scroll 38s linear infinite}
+.track span{font-family:var(--display);font-weight:700;font-size:clamp(20px,2.6vw,30px);letter-spacing:-.03em;white-space:nowrap;display:inline-flex;align-items:center;gap:48px}
+.track span::after{content:"✺";color:var(--accent);font-size:.7em}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.marquee:hover .track{animation-play-state:paused}
+
+section{padding:130px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:60px}
+.sec-head h2{max-width:14ch;margin-top:18px}
+
+/* work */
+.work-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+.card{position:relative;border-radius:var(--radius);overflow:hidden;min-height:440px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s var(--ease)}
+.card:hover{transform:translateY(-6px)}
+.card .tag{align-self:flex-start;font-size:12px;font-weight:600;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);color:#fff;letter-spacing:.04em}
+.card h3{font-size:clamp(26px,3vw,38px);color:#fff;position:relative;z-index:2}
+.card p{color:rgba(255,255,255,.75);font-size:15px;margin-top:8px;position:relative;z-index:2;max-width:34ch}
+.c1{grid-column:span 7;background:radial-gradient(120% 90% at 80% 0%,#3a2a20 0,#14100d 60%)}
+.c2{grid-column:span 5;background:linear-gradient(150deg,#1d2a6b,#0c1235)}
+.c3{grid-column:span 5;background:linear-gradient(150deg,#d9d2c3,#a9a08c)}
+.c3 h3,.c3 p{color:var(--ink)}.c3 .tag{background:rgba(11,11,12,.12);color:var(--ink)}
+.c4{grid-column:span 7;background:linear-gradient(150deg,var(--accent),#c2330a)}
+.card .art{position:absolute;right:-6%;top:12%;width:66%;border-radius:14px;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);transform:rotate(-4deg);overflow:hidden;transition:transform .6s var(--ease)}
+.card:hover .art{transform:rotate(-1deg) translateY(-8px) scale(1.03)}
+.card .art .bar{height:20px;background:#eee;display:flex;gap:4px;align-items:center;padding:0 8px}
+.card .art .bar i{width:6px;height:6px;border-radius:50%;background:#ccc}
+.card .art .body{padding:14px;display:grid;gap:8px;min-height:150px}
+.card .art .body b{display:block;height:46px;border-radius:8px;background:var(--ink);opacity:.9}
+.card .art .body span{height:8px;border-radius:4px;background:#e6e2da;display:block}
+.card .art .body span:nth-child(3){width:60%}
+.note{margin-top:22px;font-size:13px;color:var(--muted)}
+
+/* services */
+.services{background:var(--paper)}
+.svc{border-top:1px solid var(--ink)}
+.svc-item{border-bottom:1px solid var(--line);display:grid;grid-template-columns:70px 1.1fr 1.4fr 40px;gap:24px;align-items:center;padding:30px 8px;position:relative;transition:padding .45s var(--ease),background .3s}
+.svc-item:hover{background:var(--paper-2);padding-inline:22px}
+.svc-item .n{font-family:var(--display);font-weight:700;color:var(--muted);font-size:15px}
+.svc-item h3{font-size:clamp(26px,3.6vw,46px)}
+.svc-item p{color:var(--muted);max-width:46ch}
+.svc-item .arr{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;transition:background .3s,transform .4s var(--ease)}
+.svc-item:hover .arr{background:var(--accent);border-color:var(--accent);transform:rotate(-45deg)}
+.svc-item .arr svg{width:16px;height:16px}
+
+/* process (dark) */
+.process{background:var(--dark);color:#fff;border-radius:48px;margin:0 12px;position:relative;overflow:hidden}
+.process::before{content:"";position:absolute;width:700px;height:700px;right:-200px;top:-250px;background:radial-gradient(circle,rgba(255,90,31,.28),transparent 65%);pointer-events:none}
+.process .eyebrow{color:#a8a8ae}
+.process h2{max-width:13ch;margin-top:18px}
+.path-wrap{position:relative;margin-top:70px}
+.path-wrap svg{width:100%;height:auto;display:block;overflow:visible}
+.path-bg{fill:none;stroke:rgba(255,255,255,.14);stroke-width:2;stroke-dasharray:3 9;stroke-linecap:round}
+.path-fg{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round}
+.station{fill:var(--dark);stroke:rgba(255,255,255,.3);stroke-width:2;transition:fill .4s,stroke .4s}
+.station.on{fill:var(--accent);stroke:var(--accent)}
+.runner{fill:#fff;filter:drop-shadow(0 0 14px var(--accent))}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:10px}
+.step{padding:0 18px;opacity:.38;transition:opacity .5s}
+.step.on{opacity:1}
+.step small{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--accent)}
+.step h3{font-size:28px;margin:8px 0 10px}
+.step p{font-size:15px;color:#a8a8ae}
+
+/* principles */
+.princ{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pr{padding:34px;border-radius:var(--radius);background:var(--paper-2);min-height:260px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s var(--ease),background .3s}
+.pr:hover{transform:translateY(-6px);background:#fff}
+.pr .ic{width:54px;height:54px;border-radius:16px;background:var(--ink);display:grid;place-items:center}
+.pr .ic svg{width:26px;height:26px;stroke:var(--accent)}
+.pr h3{font-size:30px;margin-bottom:8px}
+.pr p{color:var(--muted);font-size:15px}
+
+/* founder */
+.founder-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
+.id-card{position:relative;max-width:360px;margin-inline:auto;border-radius:30px;background:var(--dark);color:#fff;padding:30px;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 40px 80px -30px rgba(0,0,0,.45);transform-origin:50% -40px;animation:swing 6s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+.id-card::before{content:"";position:absolute;left:50%;top:-12px;width:46px;height:12px;margin-left:-23px;border-radius:6px;background:#2a2a2e}
+.id-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.1em;color:#9a9aa2;text-transform:uppercase}
+.avatar{width:100%;flex:1;margin:22px 0;border-radius:20px;background:radial-gradient(90% 70% at 30% 20%,rgba(255,90,31,.55),transparent 60%),#1a1a1d;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:96px;letter-spacing:-.06em}
+.id-card strong{font-family:var(--display);font-size:26px;letter-spacing:-.03em;display:block}
+.id-card span{color:#9a9aa2;font-size:14px}
+.founder p{margin-top:22px}
+.founder h2{margin-top:18px}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+.q{border-bottom:1px solid var(--line)}
+.q:first-child{border-top:1px solid var(--ink)}
+.q button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:24px;text-align:left;padding:26px 0;font-family:var(--display);font-weight:700;font-size:clamp(19px,2vw,24px);letter-spacing:-.02em}
+.q .pm{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);position:relative;transition:background .3s,transform .4s var(--ease)}
+.q .pm::before,.q .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%);transition:transform .4s var(--ease)}
+.q .pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.q.open .pm{background:var(--accent);border-color:var(--accent);transform:rotate(180deg)}
+.q.open .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.q .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.q.open .a{grid-template-rows:1fr}
+.q .a div{overflow:hidden}
+.q .a p{padding:0 50px 26px 0;color:var(--muted)}
+
+/* cta */
+.cta{padding:60px 0 0}
+.cta-box{background:var(--dark);color:#fff;border-radius:48px;padding:clamp(48px,8vw,110px) clamp(24px,6vw,80px);text-align:center;position:relative;overflow:hidden}
+.cta-box::before{content:"";position:absolute;inset:auto -10% -60% -10%;height:100%;background:radial-gradient(60% 60% at 50% 100%,rgba(255,90,31,.45),transparent 70%)}
+.cta-box h2{font-size:clamp(44px,8vw,112px);position:relative}
+.cta-box h2 em{font-style:normal;color:var(--accent)}
+.cta-box p{color:#b3b3b9;margin:22px auto 36px;max-width:48ch;position:relative}
+.cta-box .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+.cta-box .btn-ghost:hover{background:#fff;color:var(--ink);border-color:#fff}
+
+/* footer */
+footer{padding:70px 0 0;overflow:hidden}
+.foot-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.foot-top a:hover{color:var(--ink)}
+.foot-links{display:flex;gap:28px;flex-wrap:wrap}
+.wordmark{font-family:var(--display);font-weight:800;letter-spacing:-.07em;line-height:.8;font-size:clamp(70px,21.5vw,330px);margin:40px 0 -.09em;white-space:nowrap;text-align:center;
+  background:radial-gradient(circle,var(--ink) 1.3px,transparent 1.6px) 0 0/7px 7px;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;position:relative}
+.wordmark b{color:var(--accent);-webkit-text-fill-color:var(--accent)}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:22px 0;border-top:1px solid var(--line);background:var(--paper);position:relative;z-index:2}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}.track,.id-card{animation:none}html{scroll-behavior:auto}
+}
+
+/* responsive */
+@media (max-width:980px){
+  .hero{padding-top:120px}
+  .hero-grid,.founder-grid,.faq-grid{grid-template-columns:1fr;gap:44px}
+  .stage{max-width:520px;margin-inline:auto;width:100%}
+  .nav a.l{display:none}
+  .c1,.c2,.c3,.c4{grid-column:span 12}
+  .svc-item{grid-template-columns:44px 1fr 40px;gap:16px}
+  .svc-item p{grid-column:2/3;grid-row:2}
+  .princ{grid-template-columns:1fr}
+  .path-wrap svg{display:none}
+  .steps{grid-template-columns:1fr;gap:34px;border-left:2px solid rgba(255,255,255,.14);margin-left:6px}
+  .step{opacity:1;padding:0 0 0 24px;position:relative}
+  .step::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent)}
+  .process{border-radius:32px}
+  section{padding:90px 0}
+}
+@media (max-width:520px){
+  .wrap{width:calc(100% - 32px)}
+  .nav-in{padding-left:16px}.logo{margin-right:6px}
+  .nav .btn{display:none}
+  .hero-meta{gap:20px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <nav class="nav-in" aria-label="Navigazione principale">
+    <a href="#top" class="logo" aria-label="CORE829 Design"><i></i>core<b>829</b></a>
+    <a class="l" href="#work" data-i18n="nav_work">Progetti</a>
+    <a class="l" href="#services" data-i18n="nav_services">Servizi</a>
+    <a class="l" href="#process" data-i18n="nav_process">Metodo</a>
+    <a class="l" href="#faq">FAQ</a>
+    <button class="lang" id="lang" aria-label="Switch language">EN</button>
+    <a class="btn btn-accent" href="#contact" data-i18n="nav_cta">Parliamone</a>
+  </nav>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" style="padding-bottom:90px">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow rv" data-i18n="hero_eyebrow">Studio di design & sviluppo — CORE829</span>
+      <h1 class="rv" style="--d:.08s"><span data-i18n="hero_h1a">Dall'idea</span><br><span data-i18n="hero_h1b">al</span> <span class="swap" id="swap"><span>lancio.</span></span></h1>
+      <p class="lead rv" style="--d:.16s" data-i18n="hero_lead">Progettiamo e sviluppiamo siti web, brand ed esperienze digitali che fanno una cosa sola: far crescere il tuo business. Design curato, codice solido, tempi chiari.</p>
+      <div class="hero-cta rv" style="--d:.24s">
+        <a class="btn btn-accent" href="#contact"><span data-i18n="hero_cta1">Inizia il tuo progetto</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
+        <a class="btn btn-ghost" href="#work" data-i18n="hero_cta2">Guarda i progetti</a>
+      </div>
+      <div class="hero-meta rv" style="--d:.32s">
+        <div><b>Design + Dev</b><span data-i18n="m1">Un solo team, zero passaggi persi</span></div>
+        <div><b>UI / UX</b><span data-i18n="m2">Pensato per convertire</span></div>
+        <div><b>Core829 SRL</b><span data-i18n="m3">Società registrata in Romania</span></div>
+      </div>
+    </div>
+    <div class="stage rv" style="--d:.2s" aria-hidden="true">
+      <div class="dev dev-a"><div class="bar"><i></i><i></i><i></i></div><div class="ui"><div class="h"></div><div class="t"></div><div class="t s"></div><div class="row"><div></div><div></div><div></div></div></div></div>
+      <div class="dev dev-b"><div class="phone"><div class="pill"></div><div class="t" style="width:80%"></div><div class="t" style="width:55%"></div><div class="pill" style="height:60px;background:linear-gradient(160deg,#1b1b1f,#3a3a42)"></div></div></div>
+      <div class="dev dev-c"><div class="dark-ui"><small>Performance</small><strong>98 / 100</strong><div class="spark"><i style="height:30%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:82%"></i><i style="height:100%"></i></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow" data-i18n="work_eyebrow">Selezione di concept</span><h2 data-i18n="work_h2">Prodotti reali, per clienti reali.</h2></div>
+      <p class="lead" data-i18n="work_lead">Quattro direzioni di design, quattro settori. Ogni progetto parte dal tuo obiettivo, non da un template.</p>
+    </div>
+    <div class="work-grid">
+      <article class="card c1 rv"><span class="tag" data-i18n="t1">Eventi & Fotografia</span><div class="art"><div class="bar"><i></i><i></i><i></i></div><div class="body"><b></b><span></span><span></span></div></div><div><h3 data-i18n="w1">Portfolio per fotografi ed eventi</h3><p data-i18n="w1p">Gallerie immersive, prenotazioni e storytelling visivo.</p></div></article>
+      <article class="card c2 rv" style="--d:.08s"><span class="tag">SaaS</span><div class="art" style="width:74%"><div class="bar"><i></i><i></i><i></i></div><div class="body"><b style="background:#1d2a6b"></b><span></span><span></span></div></div><div><h3 data-i18n="w2">Landing & dashboard per SaaS</h3><p data-i18n="w2p">Messaggio chiaro, onboarding fluido, interfaccia ordinata.</p></div></article>
+      <article class="card c3 rv"><span class="tag">E-commerce</span><div class="art" style="width:60%"><div class="bar"><i></i><i></i><i></i></div><div class="body"><b style="background:#a9a08c"></b><span></span><span></span></div></div><div><h3 data-i18n="w3">Negozi online che vendono</h3><p data-i18n="w3p">Catalogo, checkout veloce, SEO tecnica fin dal day one.</p></div></article>
+      <article class="card c4 rv" style="--d:.08s"><span class="tag">Brand</span><div class="art" style="width:56%"><div class="bar"><i></i><i></i><i></i></div><div class="body"><b style="background:var(--accent)"></b><span></span><span></span></div></div><div><h3 data-i18n="w4">Brand identity & design system</h3><p data-i18n="w4p">Logo, tipografia, colori e componenti: un linguaggio coerente ovunque.</p></div></article>
+    </div>
+    <p class="note" data-i18n="work_note">Concept illustrativi dello stile e dei settori in cui lavoriamo. I case study dei clienti reali sono disponibili su richiesta.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow" data-i18n="s_eyebrow">Cosa facciamo</span><h2 data-i18n="s_h2">Tutto il digitale, sotto un tetto.</h2></div>
+    </div>
+    <div class="svc">
+      <div class="svc-item rv"><span class="n">01</span><h3 data-i18n="s1">UI/UX & Brand</h3><p data-i18n="s1p">Ricerca, wireframe, interfacce e identità visiva. Design che si capisce al primo sguardo.</p><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+      <div class="svc-item rv"><span class="n">02</span><h3 data-i18n="s2">Sviluppo web & app</h3><p data-i18n="s2p">Siti veloci, sicuri e facili da aggiornare. Dal sito vetrina al prodotto su misura.</p><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+      <div class="svc-item rv"><span class="n">03</span><h3>SEO & Performance</h3><p data-i18n="s3p">Struttura, velocità e contenuti pensati per farti trovare su Google e nelle risposte AI.</p><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+      <div class="svc-item rv"><span class="n">04</span><h3 data-i18n="s4">Marketing digitale</h3><p data-i18n="s4p">Strategia, contenuti e campagne coerenti con il brand, misurate sui risultati.</p><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+      <div class="svc-item rv"><span class="n">05</span><h3 data-i18n="s5">Foto & Video per eventi</h3><p data-i18n="s5p">Photoshooting e filmmaking che raccontano il tuo evento e alimentano il tuo sito.</p><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="process">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="p_eyebrow">Il nostro metodo</span>
+    <h2 data-i18n="p_h2">Dall'idea al lancio, passo dopo passo.</h2>
+    <div class="path-wrap" id="pathWrap">
+      <svg viewBox="0 0 1200 220" aria-hidden="true">
+        <path id="pbg" class="path-bg" d="M150 110 C 250 -10, 350 -10, 450 110 S 650 230, 750 110 S 950 -10, 1050 110"/>
+        <path id="pfg" class="path-fg" d="M150 110 C 250 -10, 350 -10, 450 110 S 650 230, 750 110 S 950 -10, 1050 110"/>
+        <circle class="station on" cx="150" cy="110" r="12"/><circle class="station" cx="450" cy="110" r="12"/><circle class="station" cx="750" cy="110" r="12"/><circle class="station" cx="1050" cy="110" r="12"/>
+        <circle id="runner" class="runner" r="9" cx="150" cy="110"/>
+      </svg>
+      <div class="steps" id="steps">
+        <div class="step on"><small>01</small><h3 data-i18n="st1">Scoperta</h3><p data-i18n="st1p">Obiettivi, pubblico, concorrenza. Definiamo cosa deve ottenere il progetto.</p></div>
+        <div class="step"><small>02</small><h3 data-i18n="st2">Design</h3><p data-i18n="st2p">Wireframe e interfacce ad alta fedeltà. Approvi tutto prima che si scriva codice.</p></div>
+        <div class="step"><small>03</small><h3 data-i18n="st3">Sviluppo</h3><p data-i18n="st3p">Codice pulito, veloce e sicuro. Test su ogni dispositivo.</p></div>
+        <div class="step"><small>04</small><h3 data-i18n="st4">Lancio & cura</h3><p data-i18n="st4p">Pubblicazione, formazione e supporto continuo. Non spariamo dopo il go-live.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINCIPLES -->
+<section>
+  <div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow" data-i18n="pr_eyebrow">Perché CORE829</span><h2 data-i18n="pr_h2">Cura nei dettagli. Rigore nel codice.</h2></div></div>
+    <div class="princ">
+      <div class="pr rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div><h3 data-i18n="pr1">Velocità</h3><p data-i18n="pr1p">Siti leggeri, tempi di consegna chiari e comunicazione diretta con chi lavora al progetto.</p></div></div>
+      <div class="pr rv" style="--d:.08s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><h3 data-i18n="pr2">Sicurezza</h3><p data-i18n="pr2p">Buone pratiche, HTTPS, backup e aggiornamenti: il tuo sito è protetto e conforme.</p></div></div>
+      <div class="pr rv" style="--d:.16s"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div><div><h3 data-i18n="pr3">Precisione</h3><p data-i18n="pr3p">Lavoriamo per dettagli: spaziature, tipografia, micro-interazioni. È lì che si vede la qualità.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section style="padding-top:20px">
+  <div class="wrap founder-grid">
+    <div class="id-card rv" aria-hidden="true"><div class="id-top"><span>CORE829</span><span>Founder</span></div><div class="avatar">SS</div><div><strong>Stefan Serban</strong><span data-i18n="role">Fondatore & Direzione creativa</span></div></div>
+    <div class="founder">
+      <span class="eyebrow" data-i18n="f_eyebrow">Chi c'è dietro</span>
+      <h2 class="rv" data-i18n="f_h2">Uno studio piccolo. Standard alti.</h2>
+      <p class="lead rv" data-i18n="f_p1">CORE829 è una società rumena che unisce sviluppo software, marketing e servizi digitali per eventi. Lavori direttamente con chi progetta e costruisce, senza account manager in mezzo.</p>
+      <p class="lead rv" data-i18n="f_p2">Che tu sia una startup, un professionista o un'azienda strutturata, il metodo è lo stesso: capire l'obiettivo, progettare con cura, consegnare qualcosa di cui andare orgogliosi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="services">
+  <div class="wrap faq-grid">
+    <div><span class="eyebrow">FAQ</span><h2 style="margin-top:18px" data-i18n="faq_h2">Domande frequenti.</h2></div>
+    <div id="faqList">
+      <div class="q"><button aria-expanded="false"><span data-i18n="q1">Quanto tempo serve per un sito web?</span><i class="pm"></i></button><div class="a"><div><p data-i18n="a1">Dipende dalla complessità: un sito vetrina richiede in genere alcune settimane, un e-commerce o un prodotto su misura di più. Dopo la call ricevi una timeline precisa.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span data-i18n="q2">Come funziona il preventivo?</span><i class="pm"></i></button><div class="a"><div><p data-i18n="a2">Dopo una prima call gratuita definiamo obiettivi e perimetro, poi ti inviamo una proposta chiara con costi e tempi. Nessuna sorpresa a progetto avviato.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span data-i18n="q3">Posso aggiornare il sito da solo?</span><i class="pm"></i></button><div class="a"><div><p data-i18n="a3">Sì. Costruiamo in modo che tu possa modificare i contenuti in autonomia, con una breve formazione inclusa alla consegna.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span data-i18n="q4">Mi seguite anche dopo il lancio?</span><i class="pm"></i></button><div class="a"><div><p data-i18n="a4">Certo. Offriamo manutenzione, miglioramenti continui, SEO e marketing per far crescere il progetto nel tempo.</p></div></div></div>
+      <div class="q"><button aria-expanded="false"><span data-i18n="q5">Lavorate con clienti fuori dalla Romania?</span><i class="pm"></i></button><div class="a"><div><p data-i18n="a5">Sì, lavoriamo in remoto con clienti in tutta Europa, in italiano, inglese e rumeno.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="cta-box rv">
+      <h2><span data-i18n="cta_h">Hai un'idea?</span><br><em data-i18n="cta_h2">Progettiamola.</em></h2>
+      <p data-i18n="cta_p">Raccontaci il tuo progetto. Ti rispondiamo entro un giorno lavorativo con i prossimi passi.</p>
+      <div class="btns">
+        <a class="btn btn-accent" id="mailBtn" href="mailto:contact.core829@gmail.com?subject=Nuovo%20progetto%20—%20CORE829%20Design"><span data-i18n="cta_b1">Scrivici una mail</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
+        <a class="btn btn-ghost" href="https://core829.net" data-i18n="cta_b2">Vai a core829.net</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="logo"><i></i>core<b>829</b></div>
+      <div class="foot-links"><a href="#work" data-i18n="nav_work">Progetti</a><a href="#services" data-i18n="nav_services">Servizi</a><a href="#process" data-i18n="nav_process">Metodo</a><a href="#faq">FAQ</a></div>
+    </div>
+  </div>
+  <div class="wordmark" aria-hidden="true">core<b>829</b></div>
+  <div class="legal"><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap"><span>© <span id="yr"></span> CORE829 SRL</span><span data-i18n="legal">Software · Marketing · Servizi digitali per eventi</span></div></div>
+</footer>
+
+<script>
+(function(){
+  /* ---- i18n ---- */
+  var EN={nav_work:"Work",nav_services:"Services",nav_process:"Process",nav_cta:"Let's talk",
+  hero_eyebrow:"Design & development studio — CORE829",hero_h1a:"From idea",hero_h1b:"to",
+  hero_lead:"We design and build websites, brands and digital experiences that do one thing: grow your business. Crafted design, solid code, clear timelines.",
+  hero_cta1:"Start your project",hero_cta2:"See the work",m1:"One team, no handoff losses",m2:"Built to convert",m3:"Company registered in Romania",
+  work_eyebrow:"Selected concepts",work_h2:"Real products, for real clients.",work_lead:"Four design directions, four industries. Every project starts from your goal, not from a template.",
+  t1:"Events & Photography",w1:"Portfolio for photographers & events",w1p:"Immersive galleries, bookings and visual storytelling.",
+  w2:"Landing & dashboard for SaaS",w2p:"Clear message, smooth onboarding, tidy interface.",
+  w3:"Online stores that sell",w3p:"Catalog, fast checkout, technical SEO from day one.",
+  w4:"Brand identity & design system",w4p:"Logo, type, colors and components: one coherent language everywhere.",
+  work_note:"Illustrative concepts of our style and the industries we work in. Real client case studies available on request.",
+  s_eyebrow:"What we do",s_h2:"All things digital, under one roof.",
+  s1:"UI/UX & Brand",s1p:"Research, wireframes, interfaces and visual identity. Design that reads at first glance.",
+  s2:"Web & app development",s2p:"Fast, secure, easy-to-update sites. From brochure site to custom product.",
+  s3p:"Structure, speed and content built to get you found on Google and in AI answers.",
+  s4:"Digital marketing",s4p:"Strategy, content and campaigns consistent with your brand, measured on results.",
+  s5:"Event photo & video",s5p:"Photoshooting and filmmaking that tell your event's story and feed your website.",
+  p_eyebrow:"Our process",p_h2:"From idea to launch, step by step.",
+  st1:"Discovery",st1p:"Goals, audience, competition. We define what the project must achieve.",
+  st2:"Design",st2p:"Wireframes and high-fidelity interfaces. You approve everything before code is written.",
+  st3:"Build",st3p:"Clean, fast, secure code. Tested on every device.",
+  st4:"Launch & care",st4p:"Go-live, training and ongoing support. We don't disappear after launch.",
+  pr_eyebrow:"Why CORE829",pr_h2:"Care in the details. Rigor in the code.",
+  pr1:"Speed",pr1p:"Lightweight sites, clear delivery times and direct contact with the people building your project.",
+  pr2:"Security",pr2p:"Best practices, HTTPS, backups and updates: your site is protected and compliant.",
+  pr3:"Precision",pr3p:"We work in details: spacing, typography, micro-interactions. That's where quality shows.",
+  role:"Founder & Creative direction",f_eyebrow:"Who's behind it",f_h2:"A small studio. High standards.",
+  f_p1:"CORE829 is a Romanian company combining software development, marketing and digital services for events. You work directly with the people who design and build, with no account managers in between.",
+  f_p2:"Whether you're a startup, a professional or an established company, the method is the same: understand the goal, design with care, deliver something you're proud of.",
+  faq_h2:"Frequently asked questions.",
+  q1:"How long does a website take?",a1:"It depends on complexity: a brochure site usually takes a few weeks, an e-commerce or custom product longer. After the call you get a precise timeline.",
+  q2:"How does pricing work?",a2:"After a free first call we define goals and scope, then send a clear proposal with costs and timing. No surprises once the project starts.",
+  q3:"Can I update the site myself?",a3:"Yes. We build so you can edit content independently, with short training included at handover.",
+  q4:"Do you support us after launch?",a4:"Of course. We offer maintenance, continuous improvements, SEO and marketing to grow the project over time.",
+  q5:"Do you work with clients outside Romania?",a5:"Yes, we work remotely with clients across Europe, in Italian, English and Romanian.",
+  cta_h:"Got an idea?",cta_h2:"Let's design it.",cta_p:"Tell us about your project. We reply within one business day with next steps.",
+  cta_b1:"Send us an email",cta_b2:"Go to core829.net",legal:"Software · Marketing · Digital services for events"};
+  var IT={};document.querySelectorAll('[data-i18n]').forEach(function(e){IT[e.dataset.i18n]=e.innerHTML});
+  var lang='it',btn=document.getElementById('lang');
+  function setLang(l){lang=l;document.documentElement.lang=l;document.querySelectorAll('[data-i18n]').forEach(function(e){var k=e.dataset.i18n;e.innerHTML=(l==='en'?EN[k]:IT[k])||IT[k]});btn.textContent=l==='en'?'IT':'EN';words=l==='en'?WORDS_EN:WORDS_IT;buildTrack();
+    var mb=document.getElementById('mailBtn');mb.href=mb.href.replace(/subject=.*/,'subject='+encodeURIComponent(l==='en'?'New project — CORE829 Design':'Nuovo progetto — CORE829 Design'))}
+  btn.addEventListener('click',function(){setLang(lang==='it'?'en':'it')});
+  if((navigator.language||'').toLowerCase().indexOf('it')!==0&&(navigator.language||'').toLowerCase().indexOf('ro')!==0)setLang('en');
+
+  /* ---- marquee ---- */
+  var WORDS_IT=['Siti web','Brand identity','UI/UX','E-commerce','SEO','App','Marketing','Foto & Video eventi'];
+  var WORDS_EN=['Websites','Brand identity','UI/UX','E-commerce','SEO','Apps','Marketing','Event photo & video'];
+  var words=WORDS_IT;
+  function buildTrack(){var h=words.map(function(w){return '<span>'+w+'</span>'}).join('');document.getElementById('track').innerHTML=h+h}
+  buildTrack();
+
+  /* ---- hero word swap ---- */
+  var swapEl=document.getElementById('swap').firstElementChild,i=0;
+  var SW={it:['lancio.','sito.','brand.','risultato.'],en:['launch.','website.','brand.','result.']};
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    setInterval(function(){i++;swapEl.style.transform='translateY(-40%)';swapEl.style.opacity='0';
+      setTimeout(function(){var a=SW[lang];swapEl.textContent=a[i%a.length];swapEl.style.transition='none';swapEl.style.transform='translateY(40%)';
+        requestAnimationFrame(function(){requestAnimationFrame(function(){swapEl.style.transition='';swapEl.style.transform='none';swapEl.style.opacity='1'})})},520)},2600);
+  }
+
+  /* ---- reveal ---- */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+
+  /* ---- process path scrubbed by scroll ---- */
+  var fg=document.getElementById('pfg'),runner=document.getElementById('runner'),wrap=document.getElementById('pathWrap'),
+      stations=document.querySelectorAll('.station'),steps=document.querySelectorAll('.step'),L=fg.getTotalLength();
+  fg.style.strokeDasharray=L;fg.style.strokeDashoffset=L;
+  function tick(){
+    var r=wrap.getBoundingClientRect(),vh=innerHeight,p=(vh*.78-r.top)/(vh*.55);p=Math.max(0,Math.min(1,p));
+    fg.style.strokeDashoffset=L*(1-p);var pt=fg.getPointAtLength(L*p);runner.setAttribute('cx',pt.x);runner.setAttribute('cy',pt.y);
+    stations.forEach(function(s,n){var on=p>=n/3-.001;s.classList.toggle('on',on);steps[n].classList.toggle('on',on)});
+  }
+  addEventListener('scroll',function(){requestAnimationFrame(tick)},{passive:true});addEventListener('resize',tick);tick();
+
+  /* ---- FAQ ---- */
+  document.querySelectorAll('.q button').forEach(function(b){b.addEventListener('click',function(){
+    var q=b.parentElement,open=q.classList.contains('open');
+    document.querySelectorAll('.q.open').forEach(function(o){o.classList.remove('open');o.firstElementChild.setAttribute('aria-expanded','false')});
+    if(!open){q.classList.add('open');b.setAttribute('aria-expanded','true')}})});
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
