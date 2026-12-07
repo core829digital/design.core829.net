@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CORE829 Design — Web design, UI/UX e brand su misura</title>
-<meta name="claude:search" content="Sito dello studio di design di un'agenzia digitale: preloader, titolo con parola che si riscrive, carosello 3D di siti realizzati, cartelle di progetti che si aprono a ventaglio, servizi con anteprima che segue il cursore, una corda che si disegna con lo scroll e regge un badge oscillante, FAQ a carte impilate e footer con scritta a trattini interattiva. Bianco, nero e rosso, in italiano e inglese.">
-<meta name="description" content="Lo studio di design di CORE829: siti web, interfacce UI/UX, design system ed e-commerce su misura, guidati da identità di brand, performance e conversione, non da template generici.">
+<meta name="claude:search" content="Sito dello studio di design di un'agenzia digitale: preloader, titolo con parola che si riscrive, carosello 3D di siti realizzati su telefoni e laptop, cartelle di progetti che si aprono a ventaglio, servizi con anteprima che segue il cursore, laboratorio interattivo gratuito su dieci stili di interfaccia (neumorphism, glassmorphism, liquid glass, neo-brutalism…), una corda che si disegna con lo scroll e regge un badge oscillante, FAQ a carte impilate e footer con scritta a trattini interattiva. Bianco, nero e rosso, con note scritte a mano, in italiano e inglese.">
+<meta name="description" content="Lo studio di design di CORE829: siti web, interfacce UI/UX, design system ed e-commerce su misura. Più uno Style Lab gratuito per confrontare dal vivo dieci stili di interfaccia.">
 <meta name="theme-color" content="#f8f8f8">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://design.core829.net/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CORE829">
 <meta property="og:title" content="CORE829 Design — Dall'idea al lancio">
-<meta property="og:description" content="Siti web, UI/UX, design system ed e-commerce su misura. Progetti reali, per clienti reali.">
+<meta property="og:description" content="Siti web, UI/UX, design system ed e-commerce su misura. Progetti reali, per clienti reali. E uno Style Lab gratuito.">
 <meta property="og:url" content="https://design.core829.net/">
 <meta property="og:image" content="https://core829.net/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,6 +41,12 @@
     <symbol id="i-th" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M17.2 8.3C16.4 5.6 14.4 4 11.8 4 7.6 4 5 7.4 5 12s2.6 8 6.8 8c3.5 0 6-2 6-4.8 0-2.6-2.2-4-5.3-4-2.6 0-4 1.2-4 2.7 0 1.4 1.2 2.4 2.9 2.4 2.6 0 3.9-2 3.9-5.6"/></symbol>
     <symbol id="i-yt" viewBox="0 0 24 24"><g><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="currentColor" d="M10.2 9.2v5.6l4.8-2.8z"/></g></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.6-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><g fill="currentColor"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></g></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><g fill="currentColor"><path d="M18 6.3v11.4a.8.8 0 0 1-1.2.7L8.6 13.2a.8.8 0 0 1 0-1.4l8.2-5.2a.8.8 0 0 1 1.2.7z"/><rect x="5" y="6" width="2.4" height="12" rx="1"/></g></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><g fill="currentColor"><path d="M6 6.3v11.4a.8.8 0 0 0 1.2.7l8.2-5.2a.8.8 0 0 0 0-1.4L7.2 6.6A.8.8 0 0 0 6 6.3z"/><rect x="16.6" y="6" width="2.4" height="12" rx="1"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></g></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></g></symbol>
   </defs>
 </svg>
 
@@ -58,20 +64,23 @@
       <svg><use href="#i-mark"/></svg><span>CORE829</span><em class="mono">Design</em>
     </a>
     <nav class="nav-links mono" aria-label="Sezioni">
+      <span class="nav-ind" id="navInd" aria-hidden="true"></span>
       <a href="#lavori" data-i18n="nav_work">Lavori</a>
       <a href="#servizi" data-i18n="nav_services">Servizi</a>
+      <a href="#style-lab" class="has-dot" data-i18n="nav_lab">Style Lab</a>
       <a href="#metodo" data-i18n="nav_method">Metodo</a>
       <a href="#chi-siamo" data-i18n="nav_about">Chi siamo</a>
-      <a href="#faq">FAQ</a>
     </nav>
     <button class="nav-lang mono" id="langBtn" type="button" aria-label="Switch to English">EN</button>
     <a class="nav-ghost mono" href="https://bookings.core829.net/book/intro-call?lang=it" data-book data-i18n="nav_book">Prenota</a>
     <a class="nav-cta mono" href="#contatti" data-i18n="nav_cta">Richiedi preventivo</a>
     <button class="nav-burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+    <span class="nav-progress" id="navProgress" aria-hidden="true"></span>
   </div>
   <div class="nav-sheet" id="sheet">
     <a href="#lavori" data-i18n="nav_work">Lavori</a>
     <a href="#servizi" data-i18n="nav_services">Servizi</a>
+    <a href="#style-lab" data-i18n="nav_lab">Style Lab</a>
     <a href="#metodo" data-i18n="nav_method">Metodo</a>
     <a href="#chi-siamo" data-i18n="nav_about">Chi siamo</a>
     <a href="#faq">FAQ</a>
@@ -88,8 +97,13 @@
     <span class="line"><span class="hero-in" data-i18n="hero_l1">Dall'idea</span></span>
     <span class="line"><span class="hero-in"><span data-i18n="hero_l2">al</span> <span class="tw" data-tw="hero"><span class="tw-hl">lancio.</span><i class="tw-caret"></i></span></span></span>
   </h1>
-  <div class="ring-wrap hero-in" aria-hidden="true"><div class="ring" id="ring"></div></div>
-  <p class="hero-lead hero-in" data-i18n="hero_lead">Design di siti e interfacce su misura, guidati da identità di brand, performance e conversione, non da template generici.</p>
+  <div class="ring-area hero-in">
+    <div class="ring-wrap" aria-hidden="true"><div class="ring" id="ring"></div></div>
+    <p class="note note-hero" aria-hidden="true"><span data-i18n="hero_note">tutti siti veri, online adesso</span>
+      <svg class="note-arrow" viewBox="0 0 90 70"><path d="M84 6C70 4 52 10 44 24 37 36 40 50 30 58 24 63 15 64 8 60"/><path d="M16 52 7 60l11 3"/></svg>
+    </p>
+  </div>
+  <p class="hero-lead hero-in" data-i18n="hero_lead">Disegniamo siti e interfacce che sembrano tuoi, non di un template. Ogni pixel ha un compito: far capire chi sei e far agire chi ti visita.</p>
   <div class="hero-ctas hero-in">
     <a class="btn-duo" href="https://bookings.core829.net/book/intro-call?lang=it" data-book><span data-i18n="cta_book">Prenota una call</span><i><svg><use href="#i-arrow"/></svg></i></a>
     <a class="link-arrow" href="#lavori"><span data-i18n="hero_work">Guarda i lavori</span><svg><use href="#i-right"/></svg></a>
@@ -99,13 +113,13 @@
 
 <!-- LOGOS + STATS -->
 <section class="logos" aria-labelledby="logosTitle">
-  <p class="eyebrow mono center" id="logosTitle" data-i18n="logos_title">Con chi abbiamo lavorato</p>
+  <p class="eyebrow mono center" id="logosTitle" data-i18n="logos_title">Brand che si sono fidati di noi</p>
   <div class="logos-track-wrap"><div class="logos-track" id="logosTrack"></div></div>
   <div class="stats wrap">
     <div class="stat rv"><b data-count="12">0</b><span data-i18n="stat1">Clienti enterprise seguiti</span></div>
     <div class="stat rv" style="--d:.08s"><b data-count="15">0</b><span data-i18n="stat2">Progetti online</span></div>
-    <div class="stat rv" style="--d:.16s"><b data-count="8">0</b><span data-i18n="stat3">Servizi integrati</span></div>
-    <div class="stat rv" style="--d:.24s"><b data-count="3">0</b><span data-i18n="stat4">Modelli di collaborazione</span></div>
+    <div class="stat rv" style="--d:.16s"><b data-count="8">0</b><span data-i18n="stat3">Servizi sotto lo stesso tetto</span></div>
+    <div class="stat rv" style="--d:.24s"><b data-count="3">0</b><span data-i18n="stat4">Modi di lavorare insieme</span></div>
   </div>
 </section>
 
@@ -114,13 +128,16 @@
   <div class="sec-head">
     <div>
       <p class="eyebrow mono rv" data-i18n="work_eyebrow">Clienti &amp; Case Study</p>
-      <h2 class="rv" data-i18n="work_title">Progetti reali, per clienti reali.</h2>
+      <h2 class="rv split-h" data-i18n="work_title">Progetti veri. Clienti veri. Online oggi.</h2>
     </div>
     <div class="sec-side rv">
-      <p data-i18n="work_lead">Quindici progetti online, dal configuratore B2B alla boutique di moda. Passa sopra una cartella per aprirla.</p>
-      <a class="link-arrow" href="https://core829.net/it" ><span data-i18n="work_all">Tutti i progetti su core829.net</span><svg><use href="#i-right"/></svg></a>
+      <p data-i18n="work_lead">Quindici siti online, dal configuratore di infissi alla gelateria artigianale. Apri una cartella: dentro c'è il lavoro com'è oggi, online.</p>
+      <a class="link-arrow" href="https://core829.net/it"><span data-i18n="work_all">Tutti i progetti su core829.net</span><svg><use href="#i-right"/></svg></a>
     </div>
   </div>
+  <p class="note note-work rv-note" aria-hidden="true"><span data-i18n="work_note">dai, aprine una</span>
+    <svg class="note-arrow" viewBox="0 0 90 70"><path d="M10 8C26 6 44 12 52 26 58 37 56 50 62 60"/><path d="M54 54l8 8 7-10"/></svg>
+  </p>
   <div class="folders" id="folders"></div>
 </section>
 
@@ -129,13 +146,101 @@
   <div class="sec-head">
     <div>
       <p class="eyebrow mono rv" data-i18n="svc_eyebrow">Cosa facciamo</p>
-      <h2 class="rv" data-i18n="svc_title">Un solo studio. Un solo processo. Dall'idea al lancio.</h2>
+      <h2 class="rv split-h" data-i18n="svc_title">Tutto quello che serve, sotto lo stesso tetto.</h2>
     </div>
-    <div class="sec-side rv"><p data-i18n="svc_lead">Software su misura, design, automazione e marketing: progettati, realizzati e gestiti da un unico team.</p></div>
+    <div class="sec-side rv"><p data-i18n="svc_lead">Strategia, design, codice e marketing parlano la stessa lingua perché li fa lo stesso team. Nessun passaggio di consegne, nessun telefono senza fili.</p></div>
   </div>
   <ol class="svc-list" id="svcList"></ol>
   <div class="svc-preview" id="svcPreview" aria-hidden="true"><div class="svc-reel" id="svcReel"></div></div>
   <div class="svc-dot mono" id="svcDot" aria-hidden="true" data-i18n="svc_dot">Scopri</div>
+</section>
+
+<!-- STYLE LAB -->
+<section class="lab-sec" id="style-lab">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow mono rv" data-i18n="lab_eyebrow">Risorsa gratuita · Style Lab</p>
+        <h2 class="rv split-h" data-i18n="lab_title">Dieci stili di interfaccia, provati dal vivo.</h2>
+      </div>
+      <div class="sec-side rv"><p data-i18n="lab_lead">Neumorphism, glassmorphism, liquid glass… se ne parla tanto, ma come si comportano su un bottone, una card, un player veri? Scegli uno stile e guarda gli stessi componenti cambiare pelle. Gratis, senza registrazione.</p></div>
+    </div>
+
+    <div class="lab rv" id="lab" data-style="minimal">
+      <div class="lab-top">
+        <div class="lab-tabs" id="labTabs" role="tablist" aria-label="Stili"><span class="lab-ind" id="labInd" aria-hidden="true"></span></div>
+        <button class="lab-auto mono" id="labAuto" type="button" aria-pressed="true" title="Tour automatico"><i><b></b></i><span data-i18n="lab_auto">Tour automatico</span></button>
+      </div>
+      <div class="lab-body">
+        <div class="lab-stage" id="labStage">
+          <div class="lab-bg" aria-hidden="true"><span class="lab-tex"></span><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+          <div class="lab-ui">
+            <article class="lc lc-player">
+              <div class="lc-art"><svg><use href="#i-mark"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+              <div class="lc-meta">
+                <p class="lc-k" data-i18n="lab_now">In riproduzione</p>
+                <h4 class="lc-title" data-i18n="lab_track">Dall'idea al lancio</h4>
+                <p class="lc-sub" data-i18n="lab_artist">CORE829 Studio</p>
+              </div>
+              <div class="lc-prog"><i id="labProg"></i></div>
+              <div class="lc-time mono"><span id="labTime">0:00</span><span>3:29</span></div>
+              <div class="lc-ctrls">
+                <button class="lc-ic" type="button" aria-label="Indietro" id="labPrev"><svg><use href="#i-prev"/></svg></button>
+                <button class="lc-play" type="button" id="labPlay" aria-label="Pausa" aria-pressed="true"><svg class="ic-pause"><use href="#i-pause"/></svg><svg class="ic-play"><use href="#i-play"/></svg></button>
+                <button class="lc-ic" type="button" aria-label="Avanti" id="labNext"><svg><use href="#i-next"/></svg></button>
+              </div>
+            </article>
+            <article class="lc lc-card">
+              <div class="lc-thumb" aria-hidden="true"><span class="lamp"><i></i></span></div>
+              <div class="lc-row">
+                <div><h4 class="lc-title" data-i18n="lab_product">Lampada Orbit</h4><p class="lc-sub" data-i18n="lab_product_sub">Alluminio spazzolato</p></div>
+                <b class="lc-price">€ 129</b>
+              </div>
+              <button class="lc-btn" type="button" id="labAdd"><span data-i18n="lab_add">Aggiungi</span><svg><use href="#i-plus"/></svg></button>
+            </article>
+            <article class="lc lc-stat">
+              <p class="lc-k" data-i18n="lab_visits">Visite</p>
+              <div class="lc-num"><b class="lc-big" id="labBig">12.480</b><span class="lc-delta">+18%</span></div>
+              <p class="lc-sub" data-i18n="lab_week">questa settimana · demo</p>
+              <div class="lc-bars" aria-hidden="true"><i style="--h:.38"></i><i style="--h:.55"></i><i style="--h:.46"></i><i style="--h:.72"></i><i style="--h:.6"></i><i style="--h:.88"></i><i style="--h:1"></i></div>
+            </article>
+            <article class="lc lc-ctrl">
+              <p class="lc-k" data-i18n="lab_settings">Impostazioni</p>
+              <label class="lc-sw"><span data-i18n="lab_notif">Notifiche</span><input type="checkbox" checked><i aria-hidden="true"></i></label>
+              <label class="lc-sw"><span data-i18n="lab_dark">Modalità notte</span><input type="checkbox"><i aria-hidden="true"></i></label>
+              <label class="lc-range"><span data-i18n="lab_bright">Luminosità</span><input type="range" min="0" max="100" value="64"></label>
+              <div class="lc-search"><svg><use href="#i-search"/></svg><input type="text" id="labSearch" placeholder="Cerca…" aria-label="Cerca"></div>
+            </article>
+          </div>
+        </div>
+        <aside class="lab-info" aria-live="polite">
+          <p class="lab-meta mono" id="labMeta"></p>
+          <h3 class="lab-name" id="labName">Minimal</h3>
+          <p class="lab-desc" id="labDesc"></p>
+          <div class="lab-ua">
+            <div><p class="eyebrow mono" data-i18n="lab_use">Usalo per</p><p id="labUse"></p></div>
+            <div><p class="eyebrow mono" data-i18n="lab_avoid">Evitalo per</p><p id="labAvoid"></p></div>
+          </div>
+          <div class="lab-scores" id="labScores"></div>
+          <p class="lab-judge" data-i18n="lab_judgement">Giudizio del nostro team, dopo anni di progetti reali.</p>
+          <div class="lab-code">
+            <div class="lab-code-bar"><span class="mono">style.css</span><button class="lab-copy mono" id="labCopy" type="button"><svg><use href="#i-copy"/></svg><span data-i18n="lab_copy">Copia il CSS</span></button></div>
+            <pre><code id="labCode"></code></pre>
+            <p class="note note-lab" aria-hidden="true"><span data-i18n="lab_note">gratis, prendi pure il CSS</span>
+              <svg class="note-arrow" viewBox="0 0 90 70"><path d="M8 62C20 64 34 58 42 46 50 34 48 20 60 12 68 7 77 7 84 10"/><path d="M74 4l10 6-8 8"/></svg>
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="lab-table rv">
+      <div class="lab-table-head">
+        <p class="eyebrow mono" data-i18n="lab_tbl">Confronto rapido</p>
+      </div>
+      <div class="lab-table-scroll"><table id="labTable"></table></div>
+    </div>
+  </div>
 </section>
 
 <!-- ROPE ZONE: METHOD + ABOUT -->
@@ -146,15 +251,14 @@
     <div class="wrap">
       <div class="method-head">
         <p class="eyebrow mono on-ink rv" data-i18n="m_eyebrow">Come lavoriamo</p>
-        <h2 class="rv" data-i18n="m_title">Dall'idea al lancio, passo dopo passo.</h2>
-        <p class="rv" data-i18n="m_lead">Un processo trasparente, dal problema al valore. Un unico team responsabile dal brief alla consegna.</p>
-        <span class="rope-anchor" id="ropeStart"></span>
+        <h2 class="rv split-h" data-i18n="m_title">Quattro passi. Nessuna sorpresa.</h2>
+        <p class="rv" data-i18n="m_lead">Prima capiamo, poi disegniamo, poi costruiamo. Sempre in quest'ordine. Così sai cosa succede in ogni momento e chi ne risponde.</p>
       </div>
       <ol class="steps">
-        <li class="step"><span class="ms-pin"><svg><use href="#i-bulb"/></svg></span><div class="step-body"><small class="mono">01</small><h3>Discovery</h3><p data-i18n="st1">Analizziamo il business, i processi e i dati. Definiamo obiettivi misurabili prima di scrivere una riga di codice.</p></div></li>
-        <li class="step"><span class="ms-pin"><svg><use href="#i-pen"/></svg></span><div class="step-body"><small class="mono">02</small><h3>Design &amp; Build</h3><p data-i18n="st2">Progettiamo interfacce e architettura, poi sviluppiamo in iterazioni brevi con verifiche costanti.</p></div></li>
-        <li class="step"><span class="ms-pin"><svg><use href="#i-rocket"/></svg></span><div class="step-body"><small class="mono">03</small><h3>Delivery</h3><p data-i18n="st3">Test, deploy e messa in produzione con pipeline affidabili. Nessuna sorpresa al lancio.</p></div></li>
-        <li class="step"><span class="ms-pin"><svg><use href="#i-chart"/></svg></span><div class="step-body"><small class="mono">04</small><h3>Growth</h3><p data-i18n="st4">Monitoriamo, ottimizziamo e facciamo evolvere il prodotto nel tempo, con metriche chiare.</p></div></li>
+        <li class="step"><span class="ms-pin"><svg><use href="#i-bulb"/></svg></span><div class="step-body"><small class="mono">01</small><h3>Discovery</h3><p data-i18n="st1">Ci sediamo con te (anche online) e facciamo tante domande. Chi sono i tuoi clienti, cosa deve succedere sul sito, come capiremo che funziona. Obiettivi misurabili prima di qualsiasi pixel.</p></div></li>
+        <li class="step"><span class="ms-pin"><svg><use href="#i-pen"/></svg></span><div class="step-body"><small class="mono">02</small><h3>Design &amp; Build</h3><p data-i18n="st2">Wireframe, poi design, poi codice. Ti mostriamo il lavoro a ogni giro, non solo alla fine: correggere una bozza costa poco, correggere un sito finito no.</p></div></li>
+        <li class="step"><span class="ms-pin"><svg><use href="#i-rocket"/></svg></span><div class="step-body"><small class="mono">03</small><h3>Delivery</h3><p data-i18n="st3">Test su telefoni veri, velocità, SEO tecnica, sicurezza. Poi andiamo online insieme, con un piano B pronto, per scrupolo.</p></div></li>
+        <li class="step"><span class="ms-pin"><svg><use href="#i-chart"/></svg></span><div class="step-body"><small class="mono">04</small><h3>Growth</h3><p data-i18n="st4">Il giorno del lancio guardiamo i numeri, non i complimenti. Misuriamo, sistemiamo, miglioriamo: il sito cresce con il tuo business.</p></div></li>
       </ol>
     </div>
   </section>
@@ -164,8 +268,9 @@
       <p class="eyebrow mono rv" data-i18n="a_eyebrow">Chi siamo</p>
       <h2 class="about-title"><span data-i18n="a_hello">Ciao,</span><br><span class="tw" data-tw="about"><span class="tw-hl">siamo CORE829.</span><i class="tw-caret"></i></span></h2>
       <p class="about-role mono rv" data-i18n="a_role">Stefan Serban, Fondatore · Vasile Serban, Co-fondatore</p>
-      <p class="rv" data-i18n="a_p1">Una società rumena di sviluppo software, marketing e servizi digitali: la precisione di un team di ingegneri e l'occhio di uno studio creativo.</p>
-      <p class="rv" data-i18n="a_p2">Costruiamo esperienze digitali che risolvono problemi reali di business, con un unico team responsabile dal brief alla consegna.</p>
+      <p class="rv" data-i18n="a_p1">Siamo Stefan e Vasile Serban. Abbiamo fondato CORE829 per mettere insieme due cose che raramente stanno nella stessa stanza: la precisione di chi scrive software e l'occhio di chi fa design.</p>
+      <p class="rv" data-i18n="a_p2">Lavoriamo con aziende italiane ed europee da Roman, in Romania. Ogni progetto ha un unico referente, che lo segue dal primo messaggio al giorno del lancio. E anche dopo.</p>
+      <p class="sign rv" aria-label="Stefan e Vasile"><span data-i18n="a_sign">Stefan &amp; Vasile</span><svg viewBox="0 0 220 24" aria-hidden="true"><path d="M3 15C40 7 90 6 130 11c26 3 52 2 84-5"/></svg></p>
       <div class="hero-ctas left rv">
         <a class="btn-duo" href="https://bookings.core829.net/book/intro-call?lang=it" data-book><span data-i18n="cta_book">Prenota una call</span><i><svg><use href="#i-arrow"/></svg></i></a>
         <a class="link-arrow" href="https://core829.net/it/chi-siamo"><span data-i18n="a_more">Di più su CORE829</span><svg><use href="#i-right"/></svg></a>
@@ -191,7 +296,7 @@
       </div>
     </div>
     <div class="values">
-      <p class="eyebrow mono" data-i18n="values_title">I nostri valori</p>
+      <p class="eyebrow mono" data-i18n="values_title">Cosa ci sta a cuore</p>
       <div class="values-track-wrap"><div class="values-track" id="valuesTrack"></div></div>
     </div>
   </section>
@@ -200,16 +305,16 @@
 <!-- COLLAB (dark card scaling in) -->
 <section class="collab wrap">
   <div class="collab-card" id="collabCard">
-    <p class="eyebrow mono on-ink center" data-i18n="c_eyebrow">Come costruiamo il preventivo</p>
+    <p class="eyebrow mono on-ink center" data-i18n="c_eyebrow">Come possiamo lavorare insieme</p>
     <div class="collab-stage" id="collabStage" aria-live="polite"></div>
     <div class="collab-pills" id="collabPills" role="tablist"></div>
-    <a class="link-arrow on-ink" href="#contatti"><span data-i18n="c_link">Niente pacchetti a prezzo fisso. Richiedi un preventivo</span><svg><use href="#i-right"/></svg></a>
+    <a class="link-arrow on-ink" href="#contatti"><span data-i18n="c_link">Nessun pacchetto preconfezionato: ogni preventivo è scritto per te</span><svg><use href="#i-right"/></svg></a>
   </div>
 </section>
 
 <!-- WORD REVEAL -->
 <section class="reveal-sec wrap">
-  <p class="reveal-text" id="revealText" data-i18n="reveal">Il lancio è solo l'inizio. Restiamo con te <em>dopo il go-live</em>: teniamo il tuo prodotto veloce, sicuro e aggiornato, e lo facciamo crescere con una strategia costruita sul tuo business.</p>
+  <p class="reveal-text" id="revealText" data-i18n="reveal">Il lancio non è la fine del lavoro. È il giorno in cui inizia quello vero: <em>restiamo con te dopo il go-live</em>, teniamo il sito veloce, sicuro e aggiornato, e lo aiutiamo a crescere.</p>
 </section>
 
 <!-- AFTER LAUNCH CARDS -->
@@ -227,10 +332,12 @@
         </ul>
       </div>
     </div>
-    <p class="eyebrow mono" data-i18n="after1_eyebrow">Dopo il lancio</p>
-    <h3 data-i18n="after1_title">Non spariamo dopo il lancio.</h3>
-    <p data-i18n="after1_p">Ogni progetto può includere un piano di manutenzione: monitoraggio, aggiornamenti, backup e miglioramenti continui, gestiti dallo stesso team che l'ha costruito.</p>
-    <div class="tags"><span data-i18n="tag_maint">Manutenzione</span><span>SLA</span><span>Backup</span><span data-i18n="tag_sec">Sicurezza</span><span>Supporto</span></div>
+    <div class="after-txt">
+      <p class="eyebrow mono" data-i18n="after1_eyebrow">Dopo il lancio</p>
+      <h3 data-i18n="after1_title">Dopo il lancio, restiamo.</h3>
+      <p data-i18n="after1_p">Monitoraggio, aggiornamenti, backup e piccoli miglioramenti continui, fatti dalle stesse persone che hanno costruito il sito. Conoscono ogni riga perché l'hanno scritta.</p>
+      <div class="tags"><span data-i18n="tag_maint">Manutenzione</span><span>SLA</span><span>Backup</span><span data-i18n="tag_sec">Sicurezza</span><span>Supporto</span></div>
+    </div>
   </article>
   <article class="after-card rv" style="--d:.1s">
     <div class="after-vis funnel" id="funnelVis">
@@ -242,10 +349,12 @@
       <div class="funnel-out"><svg><use href="#i-check"/></svg></div>
       <div class="funnel-labels mono"><span>Meta Ads</span><span>Google Ads</span><span data-i18n="organic">Organico</span></div>
     </div>
-    <p class="eyebrow mono" data-i18n="after2_eyebrow">Crescita</p>
-    <h3 data-i18n="after2_title">Marketing a 360 gradi.</h3>
-    <p data-i18n="after2_p">Social media organico, content e advertising a pagamento su Meta Ads e Google Ads, con una strategia unificata che porta clienti al sito che abbiamo progettato.</p>
-    <div class="tags"><span>Meta Ads</span><span>Google Ads</span><span>Content</span><span>SEO</span></div>
+    <div class="after-txt">
+      <p class="eyebrow mono" data-i18n="after2_eyebrow">Crescita</p>
+      <h3 data-i18n="after2_title">Poi portiamo le persone.</h3>
+      <p data-i18n="after2_p">Un bel sito senza visite è un quadro in cantina. Social organico, contenuti e campagne su Meta Ads e Google Ads, tutto verso pagine pensate per convertire.</p>
+      <div class="tags"><span>Meta Ads</span><span>Google Ads</span><span>Content</span><span>SEO</span></div>
+    </div>
   </article>
 </section>
 
@@ -253,15 +362,16 @@
 <section class="faq wrap" id="faq">
   <div class="faq-head">
     <p class="eyebrow mono rv">FAQ</p>
-    <h2 class="rv" data-i18n="faq_title">Le domande che ci fanno.</h2>
-    <p class="rv" data-i18n="faq_lead">Hai un'altra domanda? Scrivici a <a href="mailto:hello@core829.net">hello@core829.net</a>, rispondiamo entro 24–48 ore lavorative.</p>
+    <h2 class="rv split-h" data-i18n="faq_title">Le domande che ci fanno più spesso.</h2>
+    <p class="rv" data-i18n="faq_lead">Hai in mente altro? Scrivici a <a href="mailto:hello@core829.net">hello@core829.net</a>. Rispondiamo entro 24–48 ore lavorative.</p>
   </div>
   <div class="faq-stack" id="faqStack">
-    <div class="faq-card is-open" style="--i:0"><button class="faq-q" aria-expanded="true"><span class="mono">01</span><b data-i18n="q1">Che tipo di progetti sviluppa CORE829?</b><i><svg><use href="#i-plus"/></svg></i></button><div class="faq-a"><div><p data-i18n="a1">Sviluppiamo webapp full-stack, siti su misura, automazioni B2B, software desktop/eseguibili e soluzioni AI integrate. Copriamo l'intero ciclo: design, sviluppo, deployment e marketing.</p></div></div></div>
-    <div class="faq-card" style="--i:1"><button class="faq-q" aria-expanded="false"><span class="mono">02</span><b data-i18n="q2">Quanto tempo richiede in media un progetto?</b><i><svg><use href="#i-plus"/></svg></i></button><div class="faq-a"><div><p data-i18n="a2">Dipende dal perimetro. I progetti più comuni (siti e webapp) richiedono da 4 a 12 settimane. Definiamo tempi e milestone chiare in fase di preventivo.</p></div></div></div>
-    <div class="faq-card" style="--i:2"><button class="faq-q" aria-expanded="false"><span class="mono">03</span><b data-i18n="q3">Lavorate anche con aziende fuori dall'Italia?</b><i><svg><use href="#i-plus"/></svg></i></button><div class="faq-a"><div><p data-i18n="a3">Sì, lavoriamo interamente online con clienti in tutta Europa. Siamo legalmente registrati in Romania e operiamo in inglese e altre lingue.</p></div></div></div>
-    <div class="faq-card" style="--i:3"><button class="faq-q" aria-expanded="false"><span class="mono">04</span><b data-i18n="q4">Offrite manutenzione dopo il lancio?</b><i><svg><use href="#i-plus"/></svg></i></button><div class="faq-a"><div><p data-i18n="a4">Sì. Ogni progetto può includere un piano di manutenzione: monitoraggio, aggiornamenti, backup e miglioramenti continui. È opzionale e concordato con il cliente.</p></div></div></div>
-    <div class="faq-card" style="--i:4"><button class="faq-q" aria-expanded="false"><span class="mono">05</span><b data-i18n="q5">Come funziona la richiesta di preventivo?</b><i><svg><use href="#i-plus"/></svg></i></button><div class="faq-a"><div><p data-i18n="a5">Compila il form di contatto con una descrizione del progetto. Ti rispondiamo entro 24-48 ore lavorative con un primo quadro di massima, poi organizziamo una call di discovery.</p></div></div></div>
+    <div class="faq-card is-open" style="--i:0"><button class="faq-q" type="button" aria-expanded="true"><span class="mono">01</span><b data-i18n="q1">Che tipo di progetti seguite?</b><i><svg><use href="#i-plus"/></svg></i></button><div class="faq-a"><div><p data-i18n="a1">Webapp full-stack, siti su misura, automazioni B2B, software desktop e soluzioni AI integrate. Copriamo tutto il ciclo: design, sviluppo, messa online e marketing.</p></div></div></div>
+    <div class="faq-card" style="--i:1"><button class="faq-q" type="button" aria-expanded="false"><span class="mono">02</span><b data-i18n="q2">Usate template?</b><i><svg><use href="#i-plus"/></svg></i></button><div class="faq-a"><div><p data-i18n="a2">No. Ogni sito parte da un foglio bianco e dalla tua identità di brand. Usiamo un nostro sistema di componenti per lavorare veloci, ma quello che ricevi è disegnato per te.</p></div></div></div>
+    <div class="faq-card" style="--i:2"><button class="faq-q" type="button" aria-expanded="false"><span class="mono">03</span><b data-i18n="q3">Quanto tempo serve per un progetto?</b><i><svg><use href="#i-plus"/></svg></i></button><div class="faq-a"><div><p data-i18n="a3">Dipende dal perimetro. I progetti più comuni (siti e webapp) richiedono da 4 a 12 settimane. Tempi e milestone te li mettiamo per iscritto nel preventivo.</p></div></div></div>
+    <div class="faq-card" style="--i:3"><button class="faq-q" type="button" aria-expanded="false"><span class="mono">04</span><b data-i18n="q4">Quanto costa un sito?</b><i><svg><use href="#i-plus"/></svg></i></button><div class="faq-a"><div><p data-i18n="a4">Dipende da cosa ti serve davvero, per questo non abbiamo pacchetti fissi. Dopo una prima call ti mandiamo un preventivo scritto, voce per voce. I prezzi di riferimento sono su <a href="https://core829.net/it/prezzi">core829.net</a>.</p></div></div></div>
+    <div class="faq-card" style="--i:4"><button class="faq-q" type="button" aria-expanded="false"><span class="mono">05</span><b data-i18n="q5">Lavorate anche fuori dall'Italia?</b><i><svg><use href="#i-plus"/></svg></i></button><div class="faq-a"><div><p data-i18n="a5">Sì, interamente online, con clienti in tutta Europa. Siamo una società registrata in Romania e lavoriamo in italiano, inglese e rumeno.</p></div></div></div>
+    <div class="faq-card" style="--i:5"><button class="faq-q" type="button" aria-expanded="false"><span class="mono">06</span><b data-i18n="q6">Cosa succede dopo il lancio?</b><i><svg><use href="#i-plus"/></svg></i></button><div class="faq-a"><div><p data-i18n="a6">Se vuoi, restiamo: monitoraggio, aggiornamenti, backup e miglioramenti continui. Il piano di manutenzione è opzionale e lo concordiamo insieme.</p></div></div></div>
   </div>
 </section>
 
@@ -277,7 +387,7 @@
       <div class="split-inner" id="splitInner">
         <p class="pill-note mono"><span class="dots"><i></i><i></i><i></i></span><span data-i18n="cta_note">Rispondiamo entro 24–48 ore lavorative</span></p>
         <h2 class="cta-title"><span data-i18n="cta_l1">Hai un'idea?</span><br><span class="tw" data-tw="cta"><span class="tw-hl">Progettiamola.</span><i class="tw-caret"></i></span></h2>
-        <p class="cta-lead" data-i18n="cta_lead">Raccontaci il tuo progetto: ti rispondiamo con un piano chiaro e un preventivo trasparente.</p>
+        <p class="cta-lead" data-i18n="cta_lead">Scrivici due righe: cosa fai, cosa vorresti, entro quando. Ti rispondiamo entro 24–48 ore lavorative con le domande giuste e un primo piano.</p>
         <div class="hero-ctas">
           <a class="btn-duo" href="https://bookings.core829.net/book/intro-call?lang=it" data-book><span data-i18n="cta_book">Prenota una call</span><i><svg><use href="#i-arrow"/></svg></i></a>
           <a class="link-arrow on-ink" href="mailto:sales@core829.net?subject=Richiesta%20preventivo%20%E2%80%94%20CORE829%20Design" id="quoteLink"><span data-i18n="cta_mail">Scrivi a sales@core829.net</span><svg><use href="#i-right"/></svg></a>
@@ -299,7 +409,7 @@
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <a href="#top" class="nav-logo light" aria-label="CORE829"><svg><use href="#i-mark"/></svg><span>CORE829</span><em class="mono">Design</em></a>
-      <p data-i18n="foot_claim">Agenzia digitale minimal-premium. Progettiamo e sviluppiamo software su misura.</p>
+      <p data-i18n="foot_claim">Lo studio di design di CORE829 SRL. Disegniamo e costruiamo prodotti digitali su misura, dall'idea al lancio.</p>
       <a class="btn-duo" href="https://bookings.core829.net/book/intro-call?lang=it" data-book><span data-i18n="cta_book">Prenota una call</span><i><svg><use href="#i-arrow"/></svg></i></a>
     </div>
     <div class="foot-col">
@@ -343,6 +453,7 @@
   <div class="field-wrap"><canvas class="field" id="field" aria-label="CORE829"></canvas></div>
   <div class="wrap foot-legal mono">
     <span>© <span id="year">2026</span> CORE829 SRL — <span data-i18n="f_rights">Tutti i diritti riservati.</span></span>
+    <span class="made" data-i18n="foot_made">Progettato e scritto a mano da CORE829 · Roman, RO</span>
     <span class="legal-links"><a href="https://core829.net/it/privacy-policy">Privacy Policy</a><a href="https://core829.net/it/cookie-policy">Cookie Policy</a><a href="https://core829.net/it/termini-di-servizio" data-i18n="f_terms">Termini di Servizio</a></span>
   </div>
 </footer>
