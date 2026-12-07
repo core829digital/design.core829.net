@@ -1,13 +1,27 @@
 # design.core829.net
 
-Sito vetrina dello studio di design di **CORE829 SRL**: siti web, UI/UX, brand identity, SEO, marketing e servizi foto/video per eventi.
+Sito vetrina dello studio di design di **CORE829 SRL**: web design, web app, e-commerce, SEO e marketing. Tutti i contenuti (clienti, servizi, metodo, contatti, dati societari) sono presi da [core829.net](https://core829.net).
 
 ## Stack
 
-- **HTML5 + CSS + JavaScript vanilla** — un solo file `index.html`, nessun framework, nessuna dipendenza a runtime.
-- **Vite** — solo come strumento di sviluppo (dev server con ricarica automatica) e build di produzione minificata.
-- Font: Bricolage Grotesque + Inter (Google Fonts).
-- Lingue: italiano / inglese (pulsante IT/EN nella navbar; inglese automatico per browser non IT/RO).
+- **Vite 8**: dev server con ricarica automatica e build di produzione minificata.
+- **JavaScript e CSS vanilla**, senza framework. Tutte le animazioni girano in un unico loop `requestAnimationFrame`.
+- **Lenis**: smooth scroll.
+- **Font self-hosted** (Inter variable e JetBrains Mono, tramite `@fontsource`). Nessuna chiamata a Google Fonts, quindi il sito è conforme al GDPR.
+- **Lingue**: italiano e inglese (pulsante IT/EN nella navbar). L'inglese si attiva da solo per i browser che non sono in italiano o rumeno.
+- **`prefers-reduced-motion`**: con questa impostazione attiva tutte le animazioni vengono disattivate e i contenuti restano visibili e statici.
+
+## Struttura
+
+```
+index.html          markup, meta SEO, JSON-LD, sprite SVG delle icone
+src/main.js         animazioni e interazioni (preloader, carosello 3D, corda, badge, split, wordmark…)
+src/style.css       design system (token brand core829.net, layout, responsive)
+src/data.js         dati: clienti, cartelle progetti, servizi, testi IT/EN
+public/brand/       simbolo e icona CORE829 ufficiali
+public/work/        screenshot dei siti dei clienti (webp 1440 / 720)
+public/logos/       loghi dei clienti
+```
 
 ## Anteprima in locale
 
@@ -18,7 +32,7 @@ npm install
 npm run dev
 ```
 
-Si apre il browser su `http://localhost:5173`. Ogni modifica a `index.html` si aggiorna subito.
+Il browser si apre su `http://localhost:5173`. Ogni modifica si vede subito.
 
 ## Build di produzione
 
@@ -27,10 +41,10 @@ npm run build     # genera la cartella dist/
 npm run preview   # anteprima della build
 ```
 
-Il contenuto di `dist/` è statico: si può pubblicare su Vercel, Netlify, Cloudflare Pages o qualsiasi hosting, puntando il sottodominio `design.core829.net`.
+Il contenuto di `dist/` è statico e funziona con percorsi relativi. Si può pubblicare su Vercel, Netlify, Cloudflare Pages o qualsiasi hosting, puntando lì il sottodominio `design.core829.net`.
 
-## Personalizzazione rapida
+## Modifiche rapide
 
-- **Colori del brand**: in cima al `<style>` in `index.html`, blocco `BRAND TOKENS` (`--accent`, `--ink`, `--paper`).
-- **Email di contatto**: link `mailBtn` nella sezione `#contact`.
-- **Testi inglesi**: oggetto `EN` nello script in fondo alla pagina.
+- **Colori del brand**: variabili `:root` in cima a `src/style.css` (`--accent`, `--ink`, `--paper`…).
+- **Clienti, servizi, testi**: `src/data.js`. I testi inglesi della pagina sono in `T.en`.
+- **Nuovo progetto in portfolio**: aggiungi lo screenshot in `public/work/` (`nome-1440.webp` e `nome-720.webp`), poi la voce in `CLIENTS` e in `FOLDERS` / `SHOWCASE`.
