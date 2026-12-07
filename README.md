@@ -10,7 +10,7 @@ Oltre al portfolio, la pagina contiene lo **Style Lab**: una risorsa gratuita e 
 - **JavaScript e CSS vanilla**, senza framework. Tutte le animazioni girano in un unico loop `requestAnimationFrame`.
 - **Lenis**: smooth scroll.
 - **Font self-hosted** (Inter variable, JetBrains Mono e Caveat per le note scritte a mano, tramite `@fontsource`). Nessuna chiamata a Google Fonts, quindi il sito è conforme al GDPR.
-- **Lingue**: italiano e inglese (pulsante IT/EN nella navbar). L'inglese si attiva da solo per i browser che non sono in italiano o rumeno.
+- **Lingue**: italiano e inglese (pulsante IT/EN nella navbar). L'italiano è la lingua principale; l'inglese si attiva dal pulsante EN oppure con `?lang=en` nell'indirizzo.
 - **`prefers-reduced-motion`**: con questa impostazione attiva tutte le animazioni vengono disattivate e i contenuti restano visibili e statici.
 
 ## Struttura

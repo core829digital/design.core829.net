@@ -29,9 +29,19 @@ let VH = innerHeight;
 const IT_HTML = new Map();
 $$('[data-i18n]').forEach((el) => IT_HTML.set(el, el.innerHTML));
 const qsLang = new URLSearchParams(location.search).get('lang');
-let lang = qsLang === 'en' || qsLang === 'it' ? qsLang : (navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en';
+// L'italiano è sempre la lingua principale: l'inglese si attiva solo dal pulsante EN o con ?lang=en.
+let lang = qsLang === 'en' ? 'en' : 'it';
 const L = () => T[lang];
 const tr = (it, en) => (lang === 'it' ? it : en);
+
+// I link a core829.net puntano alla stessa pagina nella lingua attiva (/it/... oppure /en/...).
+// Va chiamata dopo aver costruito anche i contenuti dinamici (servizi, cartelle...).
+function localizeLinks() {
+  $$('a[href*="//core829.net/it"], a[data-href-it]').forEach((a) => {
+    a.dataset.hrefIt ??= a.getAttribute('href');
+    a.href = lang === 'en' ? a.dataset.hrefIt.replace('//core829.net/it', '//core829.net/en') : a.dataset.hrefIt;
+  });
+}
 
 function applyStatic() {
   document.documentElement.lang = lang;
@@ -46,6 +56,10 @@ function applyStatic() {
   $('#quoteLink').href = `mailto:sales@core829.net?subject=${encodeURIComponent(L().quote_subject)}`;
   $('#labSearch').placeholder = tr('Cerca…', 'Search…');
   $('#labSearch').setAttribute('aria-label', tr('Cerca', 'Search'));
+  $$('[data-aria-en]').forEach((el) => {
+    el.dataset.ariaIt ??= el.getAttribute('aria-label');
+    el.setAttribute('aria-label', lang === 'en' ? el.dataset.ariaEn : el.dataset.ariaIt);
+  });
   $('#labAuto').title = tr('Tour automatico', 'Auto tour');
   $('#labBig').textContent = tr('12.480', '12,480');
   splitHeads();
@@ -313,7 +327,8 @@ function initMagnetic() {
 const ring = { offset: 0, tiles: [], tw: 260, gap: 18, R: 1000 };
 function layoutRing() {
   ring.tiles = $$('#ring .tile');
-  const boxH = $('.ring-wrap').clientHeight;
+  const wrap = $('.ring-wrap');
+  const boxH = wrap.clientHeight - 2 * (parseFloat(getComputedStyle(wrap).getPropertyValue('--bleed')) || 0);
   ring.th = Math.min(boxH * 0.9, clamp(VW * 0.2, 170, 290) * 1.16);
   ring.tw = ring.th / 1.16;
   ring.gap = ring.tw * 0.07;
@@ -912,12 +927,16 @@ function frame(now) {
    ========================================================================= */
 function setLang(l) {
   lang = l;
+  const u = new URL(location.href);
+  if (l === 'en') u.searchParams.set('lang', 'en'); else u.searchParams.delete('lang');
+  history.replaceState(null, '', u);
   applyStatic();
   buildFolders();
   buildServices();
   buildValues();
   buildCollab();
   buildLab();
+  localizeLinks();
   splitReveal();
   if (REDUCED) reveal.words.forEach((w) => w.classList.add('lit'));
   $('#labPlay').setAttribute('aria-label', lab.playing ? L().lab_pause : L().lab_play);
@@ -948,6 +967,7 @@ async function boot() {
   buildCollab();
   buildGallery();
   buildLab();
+  localizeLinks();
   initLab();
   splitReveal();
   initAfter();
