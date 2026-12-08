@@ -575,11 +575,24 @@ function buildRope() {
   const start = narrow ? { x: pins[0].x, y: head.bottom - zr.top + 10 } : { x: Math.min(W * 0.72, head.right - zr.left + 220), y: head.top - zr.top + 40 };
   const pivotEl = $('#badgePivot').getBoundingClientRect();
   const end = { x: pivotEl.left - zr.left, y: pivotEl.top - zr.top };
-  // Dopo l'ultimo pin la corda scende dritta lungo il pin e gira sotto il testo, senza attraversarlo.
-  const lastStep = $$('.step').pop().getBoundingClientRect();
-  const below = { x: pins[3].x, y: lastStep.bottom - zr.top + 70 };
-  let pts = [start, ...pins, below, end];
-  let loops = [0, 1, 0, 1, 0, 1];
+  // Quando la corda riparte verso destra (il testo sta a destra del pin), prima scende dritta
+  // lungo il pin e gira sotto il paragrafo, così non lo attraversa mai.
+  const stepEls = $$('.step');
+  const segLoops = [0, 1, 0, 1, 1]; // anse originali: start→p1, p1→p2, p2→p3, p3→p4, p4→badge
+  let pts = [start, pins[0]];
+  let loops = [segLoops[0]];
+  for (let i = 0; i < pins.length; i++) {
+    const next = i < pins.length - 1 ? pins[i + 1] : end;
+    if (next.x > pins[i].x + 40) {
+      const last = i === pins.length - 1;
+      const by = stepEls[i].getBoundingClientRect().bottom - zr.top + (last ? 70 : 34);
+      const below = { x: pins[i].x, y: last ? by : Math.min(by, next.y - 60) };
+      pts.push(below);
+      loops.push(0);
+    }
+    pts.push(next);
+    loops.push(segLoops[i + 1]);
+  }
   if (narrow) {
     // Su telefono la corda scende nel margine sinistro e attraversa solo lo spazio sopra il badge.
     const turn = { x: 8, y: pins[3].y + 90 };

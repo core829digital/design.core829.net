@@ -291,6 +291,7 @@ export const T = {
     lab_visits: 'Visits', lab_week: 'this week · demo', lab_settings: 'Settings', lab_notif: 'Notifications', lab_dark: 'Night mode', lab_bright: 'Brightness', lab_search: 'Search…',
     m_eyebrow: 'How we work', m_title: 'Four steps. No surprises.',
     m_lead: 'First we understand, then we design, then we build. Always in that order. That way you always know what\'s happening, and who\'s accountable for it.',
+    st1_t: 'Discovery', st2_t: 'Design & Build', st3_t: 'Delivery', st4_t: 'Growth',
     st1: 'We sit down with you (online works too) and ask a lot of questions. Who your customers are, what the site needs to achieve, how we\'ll know it works. Measurable goals before any pixel.',
     st2: 'Wireframes, then design, then code. We show you the work at every stage, not just at the end: fixing a draft is cheap, fixing a finished site isn\'t.',
     st3: 'Tests on real phones, speed, technical SEO, security. Then we go live together, with a plan B ready just in case.',
